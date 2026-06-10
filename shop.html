@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop — Gang-U-Ram | Our Sweet Creations</title>
+  <meta name="description" content="Browse Gang-U-Ram's full menu of handcrafted Indian sweets — Classic Favorites, Fusion Sweets, and Festive Gift Boxes. Order fresh Kaju Katli, Ladoo, Barfi & more." />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── Shop Page Hero ── */
+    .shop-hero {
+      background: linear-gradient(160deg, var(--yellow) 0%, #FFE033 50%, #FFF59D 100%);
+      padding: 9rem 0 5rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .shop-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg opacity='0.08' stroke='%231A3A8C' fill='none'%3E%3Ccircle cx='90' cy='90' r='80' stroke-width='1'/%3E%3Ccircle cx='90' cy='90' r='60' stroke-width='.8' stroke-dasharray='6 4'/%3E%3Ccircle cx='90' cy='90' r='38' stroke-width='.8'/%3E%3Ccircle cx='90' cy='90' r='18' stroke-width='.8' stroke-dasharray='3 3'/%3E%3Cpath d='M90 10 L93 86 L90 170 L87 86 Z' stroke-width='.7'/%3E%3Cpath d='M10 90 L86 93 L170 90 L86 87 Z' stroke-width='.7'/%3E%3Cpath d='M25 25 L87 87 L155 155' stroke-width='.5'/%3E%3Cpath d='M155 25 L93 87 L25 155' stroke-width='.5'/%3E%3Cpolygon points='90,12 168,52 168,128 90,168 12,128 12,52' stroke-width='.8'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 220px 220px;
+    }
+    /* rangoli border around the header */
+    .shop-hero-inner {
+      position: relative;
+      z-index: 2;
+      display: inline-block;
+      padding: 2.5rem 4rem;
+      border: 2px solid rgba(26,58,140,.18);
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,.22);
+      backdrop-filter: blur(4px);
+    }
+    .shop-hero h1 {
+      font-family: var(--ff-head);
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: .6rem;
+    }
+    .shop-hero h1 span { color: var(--blue); }
+    .shop-hero p {
+      font-size: 1.05rem;
+      color: rgba(26,18,0,.65);
+      line-height: 1.75;
+    }
+
+    /* rangoli decorative border */
+    .rangoli-header-border {
+      width: 100%;
+      height: 30px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='30' viewBox='0 0 80 30'%3E%3Cg fill='none' stroke='%231A3A8C' stroke-width='.9' opacity='0.2'%3E%3Cpath d='M0 15 Q10 4 20 15 Q30 26 40 15 Q50 4 60 15 Q70 26 80 15'/%3E%3Ccircle cx='20' cy='15' r='4'/%3E%3Ccircle cx='40' cy='15' r='4'/%3E%3Ccircle cx='60' cy='15' r='4'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 80px 30px;
+      background-repeat: repeat-x;
+      background-position: center;
+      margin: 0;
+    }
+
+    /* shop body */
+    .shop-body { padding: 5rem 0; background: var(--cream); }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 1.75rem;
+    }
+    .product-card.hidden { display: none; }
+
+    /* add-to-cart animation */
+    .cart-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .cart-btn .btn-label { transition: transform .3s, opacity .3s; }
+    .cart-btn .btn-check  {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(100%);
+      transition: transform .3s;
+    }
+    .cart-btn.added .btn-label { transform: translateY(-100%); opacity: 0; }
+    .cart-btn.added .btn-check  { transform: translateY(0); }
+    .cart-btn.added { background: var(--green) !important; border-color: var(--green) !important; }
+
+    @media(max-width:900px){ .product-grid { grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:580px){ .product-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- ── Navbar ── -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="brand-name">Gang&#8209;U&#8209;Ram</span>
+      <span class="brand-sub">Premium Indian Sweets</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html" class="active">Shop</a></li>
+      <li><a href="celebrations.html">Celebrations</a></li>
+      <li><a href="shop.html" class="nav-cta">Order Now</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── Shop Hero ── -->
+<header class="shop-hero rangoli-bg">
+  <div class="shop-hero-inner">
+    <p class="section-eyebrow" style="justify-content:center;"><span class="dot"></span> Handcrafted Daily <span class="dot"></span></p>
+    <h1>Our Sweet <span>Creations</span></h1>
+    <p>Handcrafted daily, delivered fresh from <strong>Gang-U-Ram.</strong></p>
+  </div>
+</header>
+<div class="rangoli-header-border"></div>
+
+<!-- ── Shop Body ── -->
+<section class="shop-body">
+  <div class="container">
+
+    <!-- Filter tabs -->
+    <div class="filter-tabs" id="filterTabs">
+      <button class="ftab active-blue" data-filter="all">All Sweets</button>
+      <button class="ftab" data-filter="classic" style="--active-bg:var(--blue);">Classic Favorites</button>
+      <button class="ftab" data-filter="fusion">Fusion Sweets</button>
+      <button class="ftab" data-filter="festive">Festive Gift Boxes</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="productGrid">
+
+      <!-- 1 -->
+      <div class="product-card reveal" data-category="classic">
+        <div class="pc-img">
+          <div class="pc-img-inner" style="background:linear-gradient(135deg,#FFF9C4,#FFE082);">🪙</div>
+          <div class="badge-row">
+            <span class="badge b-ghee">Pure Ghee</span>
+            <span class="badge b-vegan">Bestseller</span>
+          </div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-name">Fusion Kaju Katli</div>
+          <p class="pc-desc">Premium cashew burfi with edible silver, cardamom &amp; pistachio dust. A Gang-U-Ram signature since 1962.</p>
+          <div class="pc-weights">
+            <button class="wt-btn active">250g</button>
+            <button class="wt-btn">500g</button>
+            <button class="wt-btn">1kg</button>
+          </div>
+          <div class="pc-footer">
+            <span class="pc-price"><sup>₹</sup>580</span>
+            <button class="btn btn-yellow btn-sm cart-btn" onclick="addCart(this)">
+              <span class="btn-label">Add to Cart</span>
+              <span class="btn-check">✓ Added!</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="product-card reveal rd1" data-category="classic">
+        <div class="pc-img">
+          <div class="pc-img-inner" style="background:linear-gradient(135deg,#FFF3E0,#FFCC80);">🟠</div>
+          <div class="badge-row">
+            <span class="badge b-ghee">Pure Ghee</span>
+            <span class="badge b-sf">Sugar-Free</span>
+          </div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-name">Premium Saffron Ladoo</div>
+          <p class="pc-desc">Hand-rolled besan ladoos infused with Kashmiri saffron, pistachios and a touch of rose water. Available sugar-free.</p>
+          <div class="pc-weights">
+            <button class="wt-btn active">250g</button>
+            <button class="wt-btn">500g</button>
+            <button class="wt-btn">1kg</button>
+          </div>
+          <div class="pc-footer">
+            <span class="pc-price"><sup>₹</sup>640</span>
+            <button class="btn btn-yellow btn-sm cart-btn" onclick="addCart(this)">
+              <span class="btn-label">Add to Cart</span>
+              <span class="btn-check">✓ Added!</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="product-card reveal rd2" data-category="fusion">
+        <div class="pc-img">
+          <div class="pc-img-inner" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9);">🥮</div>
+          <div class="badge-row">
+            <span class="badge b-new">New</span>
+            <span class="badge b-nf">Nut-Free</span>
+          </div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-name">Baked Gujiya</div>
+          <p class="pc-desc">Oven-baked gujiyas with mawa-dry fruit filling, dusted with powdered sugar. Zero deep-fry, all flavour.</p>
+          <div class="pc-weights">
+            <button class="wt-btn active">6 pcs</button>
+            <button class="wt-btn">12 pcs</button>
+            <button class="wt-btn">24 pcs</button>
+          </div>
+          <div class="pc-footer">
+            <span class="pc-price"><sup>₹</sup>420</span>
+            <button class="btn btn-yellow btn-sm cart-btn" onclick="addCart(this)">
+              <span class="btn-label">Add to Cart</span>
+              <span class="btn-check">✓ Added!</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="product-card reveal" data-category="classic">
+        <div class="pc-img">
+          <div class="pc-img-inner" style="background:linear-gradient(135deg,#FCE4EC,#F48FB1);">🌸</div>
+          <div class="badge-row">
+            <span class="badge b-ghee">Pure Ghee</span>
+          </div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-name">Rose Barfi</div>
+          <p class="pc-desc">Velvety soft milk barfi scented with real rose extract, garnished with dried rose petals and silver varq.</p>
+          <div class="pc-weights">
+            <button class="wt-btn active">250g</button>
+            <button class="wt-btn">500g</button>
+            <button class="wt-btn">1kg</button>
+          </div>
+          <div class="pc-footer">
+            <span class="pc-price"><sup>₹</sup>520</span>
+            <button class="btn btn-yellow btn-sm cart-btn" onclick="addCart(this)">
+              <span class="btn-label">Add to Cart</span>
+              <span class="btn-check">✓ Added!</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="product-card reveal rd1" data-category="fusion">
+        <div class="pc-img">
+          <div class="pc-img-inner" style="background:linear-gradient(135deg,#E8EEFB,#BBDEFB);">🫐</div>
+          <div class="badge-row">
+            <span class="badge b-new">Fusion</span>
+            <span class="badge b-sf">Sugar-Free</span>
+          </div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-name">Blueberry Sandesh</div>
+          <p class="pc-desc">Bengali-style sandesh reimagined with imported blueberry compote, served in a handcrafted clay pot.</p>
+          <div class="pc-weights">
+            <button class="wt-btn active">200g</button>
+            <button class="wt-btn">400g</button>
+            <button class="wt-btn">800g</button>
+          </div>
+          <div class="pc-footer">
+            <span class="pc-price"><sup>₹</sup>480</span>
+            <button class="btn btn-yellow btn-sm cart-btn" onclick="addCart(this)">
+              <span class="btn-label">Add to Cart</span>
+              <span class="btn-check">✓ Added!</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="product-card reveal rd2" data-category="festive">
+        <div class="pc-img">
+          <div class="pc-img-inner" style="background:linear-gradient(135deg,#FFFDE7,#FFF176);">🎁</div>
+          <div class="badge-row">
+            <span class="badge b-vegan">Gift Box</span>
+            <span class="badge b-ghee">Pure Ghee</span>
+          </div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-name">Diwali Premium Box</div>
+          <p class="pc-desc">A luxurious assortment of 8 artisanal sweets in a handcrafted decorative box — ideal for gifting during Diwali.</p>
+          <div class="pc-weights">
+            <button class="wt-btn active">600g</button>
+            <button class="wt-btn">1.2kg</button>
+            <button class="wt-btn">2kg</button>
+          </div>
+          <div class="pc-footer">
+            <span class="pc-price"><sup>₹</sup>1,299</span>
+            <button class="btn btn-yellow btn-sm cart-btn" onclick="addCart(this)">
+              <span class="btn-label">Add to Cart</span>
+              <span class="btn-check">✓ Added!</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="product-card reveal" data-category="classic">
+        <div class="pc-img">
+          <div class="pc-img-inner" style="background:linear-gradient(135deg,#F3E5F5,#CE93D8);">🟣</div>
+          <div class="badge-row">
+            <span class="badge b-nf">Nut-Free</span>
+            <span class="badge b-sf">Sugar-Free</span>
+          </div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-name">Kesar Peda</div>
+          <p class="pc-desc">Soft, melt-in-the-mouth milk pedas with a generous saffron core. Diabetic-friendly option available.</p>
+          <div class="pc-weights">
+            <button class="wt-btn active">250g</button>
+            <button class="wt-btn">500g</button>
+            <button class="wt-btn">1kg</button>
+          </div>
+          <div class="pc-footer">
+            <span class="pc-price"><sup>₹</sup>390</span>
+            <button class="btn btn-yellow btn-sm cart-btn" onclick="addCart(this)">
+              <span class="btn-label">Add to Cart</span>
+              <span class="btn-check">✓ Added!</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="product-card reveal rd1" data-category="fusion">
+        <div class="pc-img">
+          <div class="pc-img-inner" style="background:linear-gradient(135deg,#FFF8E1,#FFECB3);">🍫</div>
+          <div class="badge-row">
+            <span class="badge b-new">Fusion</span>
+            <span class="badge b-ghee">Pure Ghee</span>
+          </div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-name">Choco-Halwa Tart</div>
+          <p class="pc-desc">Belgian dark chocolate meets classic suji halwa in a crisp tart shell — the boldest fusion sweet from Gang-U-Ram's kitchen.</p>
+          <div class="pc-weights">
+            <button class="wt-btn active">4 pcs</button>
+            <button class="wt-btn">8 pcs</button>
+            <button class="wt-btn">16 pcs</button>
+          </div>
+          <div class="pc-footer">
+            <span class="pc-price"><sup>₹</sup>560</span>
+            <button class="btn btn-yellow btn-sm cart-btn" onclick="addCart(this)">
+              <span class="btn-label">Add to Cart</span>
+              <span class="btn-check">✓ Added!</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="product-card reveal rd2" data-category="festive">
+        <div class="pc-img">
+          <div class="pc-img-inner" style="background:linear-gradient(135deg,#E8F5E9,#A5D6A7);">🎊</div>
+          <div class="badge-row">
+            <span class="badge b-vegan">Gift Box</span>
+            <span class="badge b-new">New</span>
+          </div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-name">Wedding Mithai Hamper</div>
+          <p class="pc-desc">Curated for shaadi celebrations — 12 premium sweets in a gold-embossed box with personalized message card included.</p>
+          <div class="pc-weights">
+            <button class="wt-btn active">1.5kg</button>
+            <button class="wt-btn">3kg</button>
+            <button class="wt-btn">5kg</button>
+          </div>
+          <div class="pc-footer">
+            <span class="pc-price"><sup>₹</sup>2,199</span>
+            <button class="btn btn-yellow btn-sm cart-btn" onclick="addCart(this)">
+              <span class="btn-label">Add to Cart</span>
+              <span class="btn-check">✓ Added!</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /product-grid -->
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <span class="f-brand-name">Gang-U-Ram</span>
+      <span class="f-brand-sub">Premium Indian Sweets · Est. 1962</span>
+      <p class="f-about">Bringing the authentic taste of India to your celebrations for over six decades. Made fresh, delivered with love, and crafted with 100% pure ingredients — always.</p>
+      <div class="social-row">
+        <a href="#" class="soc-link" aria-label="Facebook">f</a>
+        <a href="#" class="soc-link" aria-label="Instagram">&#9825;</a>
+        <a href="#" class="soc-link" aria-label="Twitter">𝕏</a>
+        <a href="#" class="soc-link" aria-label="YouTube">▶</a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop Menu</a></li>
+        <li><a href="celebrations.html">Celebrations</a></li>
+        <li><a href="celebrations.html#form">Bulk Orders</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="#">Classic Favorites</a></li>
+        <li><a href="#">Fusion Sweets</a></li>
+        <li><a href="#">Festive Gift Boxes</a></li>
+        <li><a href="#">Sugar-Free Range</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Contact Us</h4>
+      <div class="f-contact-item">
+        <span class="ico">📍</span>
+        <p>42, Chandni Chowk Market,<br />Old Delhi — 110 006, India</p>
+      </div>
+      <div class="f-contact-item">
+        <span class="ico">📞</span>
+        <p>+91 98100 12345<br />+91 11 2345 6789</p>
+      </div>
+      <div class="f-contact-item">
+        <span class="ico">✉</span>
+        <p>hello@ganguram.in<br />orders@ganguram.in</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© <span class="yr">2024</span> Gang-U-Ram. All Rights Reserved.</p>
+    <p>Made with ❤️ &amp; Pure Ghee in India</p>
+  </div>
+</footer>
+
+<script>
+  // ── Navbar ──
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+  document.getElementById('hamburger').addEventListener('click', () =>
+    document.getElementById('navLinks').classList.toggle('open'));
+
+  // ── Reveal ──
+  const obs = new IntersectionObserver(entries =>
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+
+  // ── Weight buttons ──
+  document.querySelectorAll('.pc-weights').forEach(row =>
+    row.querySelectorAll('.wt-btn').forEach(btn =>
+      btn.addEventListener('click', () => {
+        row.querySelectorAll('.wt-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      })));
+
+  // ── Filter tabs ──
+  const tabBtns = document.querySelectorAll('.ftab');
+  const cards   = document.querySelectorAll('#productGrid .product-card');
+  const tabColors = { all:'active-blue', classic:'active-blue', fusion:'active-pink', festive:'active-green' };
+
+  tabBtns.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabBtns.forEach(t => { t.className = 'ftab'; });
+      tab.classList.add(tabColors[tab.dataset.filter] || 'active-blue');
+      const filter = tab.dataset.filter;
+      cards.forEach(c => {
+        const match = filter === 'all' || c.dataset.category === filter;
+        c.style.display = match ? 'flex' : 'none';
+        if(match) { c.classList.remove('visible'); setTimeout(() => c.classList.add('visible'), 50); }
+      });
+    });
+  });
+
+  // ── Add to cart ──
+  function addCart(btn) {
+    btn.classList.add('added');
+    setTimeout(() => btn.classList.remove('added'), 1800);
+  }
+</script>
+</body>
+</html>
